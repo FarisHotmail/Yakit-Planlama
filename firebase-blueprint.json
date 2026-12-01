@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Fleet vehicle plate, fuel consumption rate (%), optional note, and ordering owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID matching the normalized vehicle plate.",
+          "minLength": 2,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "plate": {
+          "type": "string",
+          "description": "Normalized Turkish vehicle license plate.",
+          "minLength": 2,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "rate": {
+          "type": "number",
+          "description": "Fuel consumption multiplier per KM (e.g. 0.22)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional operational reminder note for the vehicle.",
+          "maxLength": 200
+        },
+        "order": {
+          "type": "number",
+          "description": "Display order index in the fleet table."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the authenticated user who owns this vehicle record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the vehicle record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the vehicle record was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "plate",
+        "rate",
+        "note",
+        "order",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/vehicles/{vehicleId}": {
+      "schema": {
+        "$ref": "#/entities/Vehicle"
+      },
+      "description": "User-scoped fleet vehicle records storing plate, consumption percentage, note, and sort order."
+    }
+  }
+}

@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   Check,
+  Cloud,
   Download,
+  LogIn,
   Pencil,
   Plus,
   RotateCcw,
@@ -9,29 +11,39 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import * as XLSX from 'xlsx';
 import type { Vehicle } from '../types/fleet';
-import {
-  formatDecimalTr,
-  normalizePlate,
-  parseFleetImportJson,
-  parseRateInput,
-} from '../utils/fuelCalculator';
+import { formatDecimalTr, parseRateInput } from '../utils/fuelCalculator';
+import { isValidPlateForDb, normalizePlateForDb } from '../utils/fleetImport';
+import { FleetImportPanel } from './FleetImportPanel';
 
 interface FleetManagerProps {
   fleet: Vehicle[];
-  onAddVehicle: (vehicle: Vehicle) => void;
-  onUpdateVehicle: (id: string, updates: Partial<Vehicle>) => void;
-  onDeleteVehicle: (id: string) => void;
-  onReplaceFleet: (vehicles: Vehicle[]) => void;
-  onRestoreDefaults: () => void;
+  userEmail: string | null;
+  isSyncing: boolean;
+  onSignIn: () => Promise<void>;
+  onAddVehicle: (vehicle: Vehicle) => Promise<void> | void;
+  onUpdateVehicle: (
+    id: string,
+    updates: { rate: number; note?: string }
+  ) => Promise<void> | void;
+  onDeleteVehicle: (id: string) => Promise<void> | void;
+  onImportVehicles: (
+    vehicles: Vehicle[],
+    mode: 'merge' | 'replace'
+  ) => Promise<void> | void;
+  onRestoreDefaults: () => Promise<void> | void;
 }
 
 export function FleetManager({
   fleet,
+  userEmail,
+  isSyncing,
+  onSignIn,
   onAddVehicle,
   onUpdateVehicle,
   onDeleteVehicle,
-  onReplaceFleet,
+  onImportVehicles,
   onRestoreDefaults,
 }: FleetManagerProps) {
   const [plateInput, setPlateInput] = useState('');
@@ -39,28 +51,27 @@ export function FleetManager({
   const [noteInput, setNoteInput] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [showImportPanel, setShowImportPanel] = useState(false);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editRate, setEditRate] = useState('');
   const [editNote, setEditNote] = useState('');
   const [confirmRestore, setConfirmRestore] = useState(false);
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
   const showStatus = (msg: string) => {
     setStatusMessage(msg);
     window.setTimeout(() => {
       setStatusMessage((curr) => (curr === msg ? null : curr));
-    }, 2500);
+    }, 3000);
   };
 
-  const handleAddSubmit = (e: React.FormEvent) => {
+  const handleAddSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
-    const normalizedPlate = normalizePlate(plateInput);
-    if (!normalizedPlate) {
-      setFormError('Lütfen geçerli bir plaka girin.');
+    const normalizedPlate = normalizePlateForDb(plateInput);
+    if (!isValidPlateForDb(normalizedPlate)) {
+      setFormError('Lütfen geçerli bir plaka girin (ör. 35BKY107).');
       return;
     }
     if (fleet.some((v) => v.plate === normalizedPlate)) {
@@ -70,20 +81,28 @@ export function FleetManager({
 
     const parsedRate = parseRateInput(rateInput);
     if (parsedRate === null) {
-      setFormError('Lütfen 0 ile 10 arasında geçerli bir % oranı girin (ör. 0,24).');
+      setFormError(
+        'Lütfen 0 ile 10 arasında geçerli bir % oranı girin (ör. 0,24).'
+      );
       return;
     }
 
-    onAddVehicle({
-      id: normalizedPlate,
-      plate: normalizedPlate,
-      rate: parsedRate,
-      note: noteInput.trim() ? noteInput.trim() : undefined,
-    });
+    try {
+      await onAddVehicle({
+        id: normalizedPlate,
+        plate: normalizedPlate,
+        rate: parsedRate,
+        note: noteInput.trim() ? noteInput.trim().slice(0, 200) : undefined,
+      });
 
-    setPlateInput('');
-    setNoteInput('');
-    showStatus(`${normalizedPlate} filoya eklendi.`);
+      setPlateInput('');
+      setNoteInput('');
+      showStatus(`${normalizedPlate} kaydedildi.`);
+    } catch (err) {
+      setFormError(
+        err instanceof Error ? err.message : 'Araç kaydedilirken hata oluştu.'
+      );
+    }
   };
 
   const startEdit = (vehicle: Vehicle) => {
@@ -92,111 +111,100 @@ export function FleetManager({
     setEditNote(vehicle.note ?? '');
   };
 
-  const saveEdit = (id: string) => {
+  const saveEdit = async (id: string) => {
     const parsedRate = parseRateInput(editRate);
     if (parsedRate === null) {
       setFormError('Geçersiz oran değeri. Örnek: 0,24');
       return;
     }
     setFormError(null);
-    onUpdateVehicle(id, {
-      rate: parsedRate,
-      note: editNote.trim() ? editNote.trim() : undefined,
-    });
-    setEditingId(null);
-    showStatus('Araç bilgileri güncellendi.');
+    try {
+      await onUpdateVehicle(id, {
+        rate: parsedRate,
+        note: editNote.trim() ? editNote.trim().slice(0, 200) : undefined,
+      });
+      setEditingId(null);
+      showStatus('Araç bilgileri güncellendi.');
+    } catch (err) {
+      setFormError(
+        err instanceof Error ? err.message : 'Güncelleme başarısız oldu.'
+      );
+    }
   };
 
-  const handleExportJson = () => {
-    const blob = new Blob([JSON.stringify(fleet, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'yakit-planlama-filo.json';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    showStatus('Filo listesi JSON olarak indirildi.');
+  const handleExportExcel = () => {
+    const rows = [
+      ['PLAKA', '%', 'NOT'],
+      ...fleet.map((v) => [v.plate, v.rate, v.note ?? '']),
+    ];
+    const sheet = XLSX.utils.aoa_to_sheet(rows);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, sheet, 'Filo');
+    XLSX.writeFile(workbook, 'yakit-planlama-filo.xls', { bookType: 'xls' });
+    showStatus('Filo listesi Excel (.xls) olarak indirildi.');
   };
 
-  const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const content = typeof reader.result === 'string' ? reader.result : '';
-      const imported = parseFleetImportJson(content);
-      if (!imported) {
-        setFormError('Geçersiz JSON dosyası. Lütfen dışa aktarılan formatı kullanın.');
-        return;
-      }
-      setFormError(null);
-      onReplaceFleet(imported);
-      showStatus(`${imported.length} araç başarıyla içe aktarıldı.`);
-    };
-    reader.readAsText(file);
-    e.target.value = '';
+  const handleApplyImport = async (
+    vehicles: Vehicle[],
+    mode: 'merge' | 'replace'
+  ) => {
+    await onImportVehicles(vehicles, mode);
+    showStatus(
+      mode === 'replace'
+        ? `${vehicles.length} araç ile filo listesi yenilendi.`
+        : `${vehicles.length} araç mevcut listeye işlendi.`
+    );
   };
 
   return (
-    <section aria-label="Filo yönetimi" className="mx-auto max-w-4xl space-y-6">
+    <section aria-label="Filo yönetimi" className="mx-auto max-w-4xl space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             Filo Yönetimi
           </h1>
           <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
-            Plakaları, yakıt tüketim oranlarını (%) ve araç notlarını yönetin.
+            Plaka ve % oranlarını Firebase veritabanında saklayın veya Excel ile içe aktarın.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 sm:flex-nowrap">
           <button
             type="button"
-            onClick={handleExportJson}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+            onClick={() => setShowImportPanel((prev) => !prev)}
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Dışa Aktar</span>
-          </button>
-
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            onChange={handleImportFile}
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
-          >
-            <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+            <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>İçe Aktar</span>
           </button>
 
+          <button
+            type="button"
+            onClick={handleExportExcel}
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+          >
+            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Excel İndir</span>
+          </button>
+
           {confirmRestore ? (
-            <div className="flex items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => {
-                  onRestoreDefaults();
+                disabled={isSyncing}
+                onClick={async () => {
+                  await onRestoreDefaults();
                   setConfirmRestore(false);
                   showStatus('Varsayılan 31 araçlık liste geri yüklendi.');
                 }}
-                className="inline-flex min-h-[40px] items-center rounded-[2px] bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 cursor-pointer"
+                className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-[2px] bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 cursor-pointer"
               >
                 Onayla
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmRestore(false)}
-                className="inline-flex min-h-[40px] items-center rounded-[2px] border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 cursor-pointer"
+                className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-[2px] border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 cursor-pointer"
               >
                 İptal
               </button>
@@ -205,18 +213,65 @@ export function FleetManager({
             <button
               type="button"
               onClick={() => setConfirmRestore(true)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Varsayılana Dön</span>
             </button>
           )}
         </div>
       </div>
 
+      {/* Firebase Account Connection Banner */}
+      <div className="flex flex-col gap-3 rounded-[2px] border border-zinc-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex items-start gap-3">
+          <Cloud
+            className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600 dark:text-zinc-400"
+            aria-hidden="true"
+          />
+          <div className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {userEmail ? (
+              <>
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  Firebase Veritabanı Bağlı
+                </span>{' '}
+                · {userEmail} hesabıyla buluta kaydediliyor.
+              </>
+            ) : (
+              <>
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  Yerel Mod
+                </span>{' '}
+                · Plaka ve % verilerini Firebase bulutunda saklamak için Google hesabınızla giriş yapın.
+              </>
+            )}
+          </div>
+        </div>
+
+        {!userEmail && (
+          <button
+            type="button"
+            onClick={() => void onSignIn()}
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-900 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
+            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Google ile Giriş Yap</span>
+          </button>
+        )}
+      </div>
+
+      {/* Excel / Copy-Paste Import Panel */}
+      {showImportPanel && (
+        <FleetImportPanel
+          onApplyImport={handleApplyImport}
+          onClose={() => setShowImportPanel(false)}
+          isSaving={isSyncing}
+        />
+      )}
+
       {/* Add Vehicle Form */}
       <form
-        onSubmit={handleAddSubmit}
+        onSubmit={(e) => void handleAddSubmit(e)}
         className="rounded-[2px] border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
       >
         <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -268,6 +323,7 @@ export function FleetManager({
             <input
               id="new-note"
               type="text"
+              maxLength={200}
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}
               placeholder="Ör. 10 LT borcum var."
@@ -278,7 +334,8 @@ export function FleetManager({
           <div className="flex items-end sm:col-span-2">
             <button
               type="submit"
-              className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-[2px] bg-zinc-900 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer"
+              disabled={isSyncing}
+              className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-[2px] bg-zinc-900 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Ekle</span>
@@ -287,12 +344,18 @@ export function FleetManager({
         </div>
 
         {formError && (
-          <p role="alert" className="mt-2.5 text-xs font-medium text-red-700 dark:text-red-400">
+          <p
+            role="alert"
+            className="mt-2.5 text-xs font-medium text-red-700 dark:text-red-400"
+          >
             {formError}
           </p>
         )}
         {statusMessage && (
-          <p role="status" className="mt-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+          <p
+            role="status"
+            className="mt-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
+          >
             {statusMessage}
           </p>
         )}
@@ -328,6 +391,7 @@ export function FleetManager({
                     />
                     <input
                       type="text"
+                      maxLength={200}
                       value={editNote}
                       onChange={(e) => setEditNote(e.target.value)}
                       placeholder="Araç notu..."
@@ -337,7 +401,8 @@ export function FleetManager({
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => saveEdit(vehicle.id)}
+                        disabled={isSyncing}
+                        onClick={() => void saveEdit(vehicle.id)}
                         aria-label={`${vehicle.plate} değişiklikleri kaydet`}
                         className="inline-flex h-10 items-center gap-1 rounded-[2px] bg-zinc-900 px-3 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-900 cursor-pointer"
                       >
@@ -361,7 +426,10 @@ export function FleetManager({
                         <span className="font-mono-tabular text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                           {vehicle.plate}
                         </span>
-                        <span className="text-zinc-300 dark:text-zinc-600" aria-hidden="true">
+                        <span
+                          className="text-zinc-300 dark:text-zinc-600"
+                          aria-hidden="true"
+                        >
                           ·
                         </span>
                         <span className="font-mono-tabular text-xs text-zinc-600 dark:text-zinc-400">
@@ -387,7 +455,8 @@ export function FleetManager({
                       </button>
                       <button
                         type="button"
-                        onClick={() => onDeleteVehicle(vehicle.id)}
+                        disabled={isSyncing}
+                        onClick={() => void onDeleteVehicle(vehicle.id)}
                         aria-label={`${vehicle.plate} aracını sil`}
                         className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-red-900/50 dark:hover:bg-red-950/30 dark:hover:text-red-400 cursor-pointer"
                       >
