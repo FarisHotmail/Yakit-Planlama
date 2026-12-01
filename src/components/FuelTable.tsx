@@ -111,14 +111,14 @@ export function FuelTable({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Plaka veya not ara..."
             aria-label="Plaka veya not ara"
-            className="h-11 w-full rounded-lg border border-zinc-200 bg-white pl-9 pr-9 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="h-11 w-full rounded-[2px] border border-zinc-200 bg-white pl-9 pr-9 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Aramayı temizle"
-              className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+              className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -128,14 +128,14 @@ export function FuelTable({
         <div
           role="tablist"
           aria-label="Araç listesi filtresi"
-          className="flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900"
+          className="flex items-center gap-1 rounded-[2px] border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900"
         >
           <button
             type="button"
             role="tab"
             aria-selected={filterMode === 'all'}
             onClick={() => onFilterChange('all')}
-            className={`min-h-[36px] flex-1 sm:flex-initial rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[36px] flex-1 sm:flex-initial rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               filterMode === 'all'
                 ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
                 : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
@@ -148,7 +148,7 @@ export function FuelTable({
             role="tab"
             aria-selected={filterMode === 'active'}
             onClick={() => onFilterChange('active')}
-            className={`min-h-[36px] flex-1 sm:flex-initial rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[36px] flex-1 sm:flex-initial rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               filterMode === 'active'
                 ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
                 : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
@@ -161,7 +161,7 @@ export function FuelTable({
             role="tab"
             aria-selected={filterMode === 'noted'}
             onClick={() => onFilterChange('noted')}
-            className={`min-h-[36px] flex-1 sm:flex-initial rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[36px] flex-1 sm:flex-initial rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               filterMode === 'noted'
                 ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
                 : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
@@ -174,7 +174,7 @@ export function FuelTable({
 
       {/* Empty filter state */}
       {filteredVehicles.length === 0 ? (
-        <div className="rounded-xl border border-zinc-200 bg-white px-6 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="rounded-[2px] border border-zinc-200 bg-white px-6 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
           <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
             Gösterilecek araç bulunamadı.
           </p>
@@ -188,7 +188,7 @@ export function FuelTable({
                 onSearchChange('');
                 onFilterChange('all');
               }}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-lg border border-zinc-200 px-4 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+              className="mt-4 inline-flex min-h-[40px] items-center rounded-[2px] border border-zinc-200 px-4 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
             >
               Tüm Araçları Göster
             </button>
@@ -197,7 +197,7 @@ export function FuelTable({
       ) : (
         <>
           {/* Desktop Spreadsheet Table */}
-          <div className="hidden md:block overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="hidden md:block overflow-hidden rounded-[2px] border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
@@ -269,7 +269,7 @@ export function FuelTable({
                               }
                               aria-label={`${vehicle.plate} KM girişi`}
                               placeholder="0"
-                              className={`h-9 w-24 rounded-md border px-2.5 pr-7 text-right font-mono-tabular text-sm transition-colors focus:outline-none ${
+                              className={`h-9 w-24 rounded-[2px] border px-2.5 pr-7 text-right font-mono-tabular text-sm transition-colors focus:outline-none ${
                                 isActive
                                   ? 'border-zinc-400 bg-white font-semibold text-zinc-900 focus:border-zinc-900 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-300'
                                   : 'border-zinc-200 bg-white text-zinc-700 placeholder:text-zinc-300 focus:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:placeholder:text-zinc-600'
@@ -280,7 +280,7 @@ export function FuelTable({
                                 type="button"
                                 onClick={() => onChangeKm(vehicle.id, '')}
                                 aria-label={`${vehicle.plate} KM temizle`}
-                                className="absolute right-1.5 flex h-6 w-6 items-center justify-center rounded text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                                className="absolute right-1.5 flex h-6 w-6 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                               >
                                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -312,7 +312,7 @@ export function FuelTable({
                                   handleCopy(`l1-${vehicle.id}`, calc.line1)
                                 }
                                 aria-label={`${vehicle.plate} kısa satırı kopyala`}
-                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
                               >
                                 {copiedKey === `l1-${vehicle.id}` ? (
                                   <Check
@@ -343,7 +343,7 @@ export function FuelTable({
                                   handleCopy(`l2-${vehicle.id}`, calc.line2)
                                 }
                                 aria-label={`${vehicle.plate} şoför mesajını kopyala`}
-                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
                               >
                                 {copiedKey === `l2-${vehicle.id}` ? (
                                   <Check
@@ -379,7 +379,7 @@ export function FuelTable({
               return (
                 <div
                   key={vehicle.id}
-                  className={`rounded-xl border p-3.5 transition-colors ${
+                  className={`rounded-[2px] border p-3.5 transition-colors ${
                     isActive
                       ? 'border-zinc-400 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                       : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900'
@@ -442,14 +442,14 @@ export function FuelTable({
                           handleKeyNavigation(e, idx, mobileInputRefs)
                         }
                         placeholder="KM girin (ör. 100)"
-                        className="h-11 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 pr-10 font-mono-tabular text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-300"
+                        className="h-11 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 pr-10 font-mono-tabular text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-300"
                       />
                       {rawKm && (
                         <button
                           type="button"
                           onClick={() => onChangeKm(vehicle.id, '')}
                           aria-label={`${vehicle.plate} KM temizle`}
-                          className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                          className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
                         >
                           <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -469,7 +469,7 @@ export function FuelTable({
                             handleCopy(`m-l1-${vehicle.id}`, calc.line1)
                           }
                           aria-label={`${vehicle.plate} kısa satırı kopyala`}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-zinc-200 px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                         >
                           {copiedKey === `m-l1-${vehicle.id}` ? (
                             <>
@@ -498,7 +498,7 @@ export function FuelTable({
                             handleCopy(`m-l2-${vehicle.id}`, calc.line2)
                           }
                           aria-label={`${vehicle.plate} şoför mesajını kopyala`}
-                          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-[2px] border border-zinc-200 px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                         >
                           {copiedKey === `m-l2-${vehicle.id}` ? (
                             <>
