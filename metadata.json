@@ -2,5 +2,7 @@
   "name": "Yakıt Planlama",
   "description": "Filo araçları için KM bazlı yakıt hesaplama, Yakıt Onay Grubu ve Enlog Şoför Grubu mesaj oluşturucu.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
