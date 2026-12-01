@@ -6,8 +6,8 @@ Filo araçları için KM bazlı yakıt tüketimi hesaplayan ve **Yakıt Onay Gru
 
 - **Otomatik Hesaplama:** `KM × %` formülü ile kesin litre (`LT`) ve yuvarlanmış yakıt miktarını anında hesaplar.
 - **Standart Çıktılar:**
-  - `TANIMLANACAK YAKITLAR-1`: `35BKY107 - 100KM - 22LT`
-  - `TANIMLANACAK YAKITLAR-2`: `35BKY107 - 100KM - 22LT Yakıt tanımlanmasını rica ederim`
+  - `TANIMLANACAK YAKITLAR-1`: `01ABC001 - 100KM - 22LT`
+  - `TANIMLANACAK YAKITLAR-2`: `01ABC001 - 100KM - 22LT Yakıt tanımlanmasını rica ederim`
   - **Yakıt Onay Grubu**: Tüm aktif sevkiyatları alt alta listeler ve sonuna `Yakıt tanımlanmasını rica ederim` ekler.
   - **Enlog Şoför Grubu**: Her araç için tam talep satırını üretir.
 - **Filo Yönetimi:** Araç ekleme, oran (`%`) ve not düzenleme, JSON dışa/içe aktarma ve tarayıcı içi (`localStorage`) kalıcı kayıt.
@@ -21,16 +21,3 @@ Bu proje tamamen istemci taraflı (statik) çalışacak şekilde yapılandırıl
 2. GitHub deponuzda **Settings → Pages** bölümüne gidin.
 3. **Source** olarak **GitHub Actions** seçeneğini işaretleyin.
 4. `.github/workflows/deploy.yml` iş akışı otomatik çalışarak uygulamanızı yayınlayacaktır.
-
-## Yerel Geliştirme
-
-```bash
-npm install
-npm run dev
-```
-
-Üretim derlemesi için:
-
-```bash
-npm run build
-```
