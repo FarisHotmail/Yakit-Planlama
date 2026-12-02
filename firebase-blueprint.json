@@ -2,7 +2,7 @@
   "entities": {
     "Vehicle": {
       "title": "Vehicle",
-      "description": "Fleet vehicle plate, fuel consumption rate (%), optional note, and ordering owned by a user.",
+      "description": "Fleet vehicle plate, fuel consumption rate (%), optional note, and ordering.",
       "type": "object",
       "properties": {
         "id": {
@@ -32,13 +32,6 @@
           "type": "number",
           "description": "Display order index in the fleet table."
         },
-        "ownerId": {
-          "type": "string",
-          "description": "UID of the authenticated user who owns this vehicle record.",
-          "minLength": 1,
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$"
-        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -56,18 +49,17 @@
         "rate",
         "note",
         "order",
-        "ownerId",
         "createdAt",
         "updatedAt"
       ]
     }
   },
   "firestore": {
-    "/users/{userId}/vehicles/{vehicleId}": {
+    "/vehicles/{vehicleId}": {
       "schema": {
         "$ref": "#/entities/Vehicle"
       },
-      "description": "User-scoped fleet vehicle records storing plate, consumption percentage, note, and sort order."
+      "description": "Shared fleet vehicle records storing plate, consumption percentage, note, and sort order."
     }
   }
 }

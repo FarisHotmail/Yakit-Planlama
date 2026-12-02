@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<
       return 'Günlük ücretsiz Firebase okuma/yazma kotası doldu. Kota yarın sıfırlanacaktır.';
     }
     if (raw.includes('Missing or insufficient permissions')) {
-      return 'Firebase veritabanı erişim izni reddedildi. Lütfen doğrulanmış Google hesabınızla tekrar giriş yapın.';
+      return 'Firebase veritabanı erişim izni reddedildi. Lütfen Firestore güvenlik kurallarını kontrol edin.';
     }
     return 'Uygulamada beklenmeyen bir hata oluştu. Sayfayı yenileyerek tekrar deneyebilirsiniz.';
   }
@@ -43,18 +43,18 @@ export class ErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#F6F7F8] p-4 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-          <div className="w-full max-w-md rounded-[2px] border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-            <h1 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+        <div className="flex min-h-screen items-center justify-center bg-[#F6F7F8] p-3 text-zinc-900">
+          <div className="w-full max-w-md rounded-[2px] border border-zinc-200 bg-white p-4">
+            <h1 className="text-base font-bold text-zinc-900">
               Bir Sorun Oluştu
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
               {this.getFriendlyMessage()}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-[2px] bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 cursor-pointer"
+              className="mt-3 inline-flex min-h-[38px] items-center rounded-[2px] bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 cursor-pointer"
             >
               Sayfayı Yenile
             </button>

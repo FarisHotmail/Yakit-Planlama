@@ -97,12 +97,12 @@ export function FuelTable({
   };
 
   return (
-    <section aria-label="Araç yakıt hesaplama tablosu" className="space-y-3">
+    <section aria-label="Araç yakıt hesaplama tablosu" className="space-y-2">
       {/* Search and filter toolbar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
             aria-hidden="true"
           />
           <input
@@ -111,14 +111,14 @@ export function FuelTable({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Plaka veya not ara..."
             aria-label="Plaka veya not ara"
-            className="h-11 w-full rounded-[2px] border border-zinc-200 bg-white pl-9 pr-9 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="h-9 w-full rounded-[2px] border border-zinc-200 bg-white pl-8 pr-8 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-500 focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Aramayı temizle"
-              className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+              className="absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -128,17 +128,17 @@ export function FuelTable({
         <div
           role="tablist"
           aria-label="Araç listesi filtresi"
-          className="flex items-center gap-1 rounded-[2px] border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900"
+          className="flex items-center gap-1 rounded-[2px] border border-zinc-200 bg-zinc-100/80 p-0.5"
         >
           <button
             type="button"
             role="tab"
             aria-selected={filterMode === 'all'}
             onClick={() => onFilterChange('all')}
-            className={`min-h-[36px] flex-1 sm:flex-initial rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[30px] flex-1 sm:flex-initial rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               filterMode === 'all'
-                ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
-                : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                ? 'bg-white text-zinc-900 shadow-xs'
+                : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
             Tümü ({fleet.length})
@@ -148,10 +148,10 @@ export function FuelTable({
             role="tab"
             aria-selected={filterMode === 'active'}
             onClick={() => onFilterChange('active')}
-            className={`min-h-[36px] flex-1 sm:flex-initial rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[30px] flex-1 sm:flex-initial rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               filterMode === 'active'
-                ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
-                : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                ? 'bg-white text-zinc-900 shadow-xs'
+                : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
             Sevkiyat ({activeCount})
@@ -161,10 +161,10 @@ export function FuelTable({
             role="tab"
             aria-selected={filterMode === 'noted'}
             onClick={() => onFilterChange('noted')}
-            className={`min-h-[36px] flex-1 sm:flex-initial rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[30px] flex-1 sm:flex-initial rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               filterMode === 'noted'
-                ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
-                : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                ? 'bg-white text-zinc-900 shadow-xs'
+                : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
             Notlu ({notedCount})
@@ -174,11 +174,11 @@ export function FuelTable({
 
       {/* Empty filter state */}
       {filteredVehicles.length === 0 ? (
-        <div className="rounded-[2px] border border-zinc-200 bg-white px-6 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
-          <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+        <div className="rounded-[2px] border border-zinc-200 bg-white px-4 py-8 text-center">
+          <p className="text-sm font-medium text-zinc-800">
             Gösterilecek araç bulunamadı.
           </p>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-zinc-500">
             Arama terimini temizleyin veya farklı bir filtre seçin.
           </p>
           {(searchQuery || filterMode !== 'all') && (
@@ -188,7 +188,7 @@ export function FuelTable({
                 onSearchChange('');
                 onFilterChange('all');
               }}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-[2px] border border-zinc-200 px-4 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+              className="mt-3 inline-flex min-h-[36px] items-center rounded-[2px] border border-zinc-200 px-3.5 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 cursor-pointer"
             >
               Tüm Araçları Göster
             </button>
@@ -197,32 +197,32 @@ export function FuelTable({
       ) : (
         <>
           {/* Desktop Spreadsheet Table */}
-          <div className="hidden md:block overflow-hidden rounded-[2px] border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="hidden md:block overflow-hidden rounded-[2px] border border-zinc-200 bg-white">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-zinc-50/90 text-[11px] font-semibold tracking-wider text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
-                    <th scope="col" className="px-3.5 py-3">
+                  <tr className="border-b border-zinc-200 bg-zinc-50/90 text-[11px] font-semibold tracking-wider text-zinc-500">
+                    <th scope="col" className="px-2.5 py-2">
                       PLAKA
                     </th>
-                    <th scope="col" className="px-3 py-3 text-right">
+                    <th scope="col" className="px-2 py-2 text-right">
                       %
                     </th>
-                    <th scope="col" className="w-28 px-3 py-3">
+                    <th scope="col" className="w-24 px-2 py-2">
                       KM
                     </th>
-                    <th scope="col" className="px-3 py-3 text-right">
+                    <th scope="col" className="px-2 py-2 text-right">
                       LT
                     </th>
-                    <th scope="col" className="px-3.5 py-3">
+                    <th scope="col" className="px-2.5 py-2">
                       TANIMLANACAK YAKITLAR-1
                     </th>
-                    <th scope="col" className="px-3.5 py-3">
+                    <th scope="col" className="px-2.5 py-2">
                       TANIMLANACAK YAKITLAR-2
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+                <tbody className="divide-y divide-zinc-100">
                   {filteredVehicles.map((vehicle, idx) => {
                     const rawKm = kmEntries[vehicle.id] ?? '';
                     const calc = calculateVehicleFuel(vehicle, rawKm);
@@ -232,27 +232,25 @@ export function FuelTable({
                       <tr
                         key={vehicle.id}
                         className={`transition-colors ${
-                          isActive
-                            ? 'bg-zinc-50/90 dark:bg-zinc-800/40'
-                            : 'hover:bg-zinc-50/60 dark:hover:bg-zinc-800/20'
+                          isActive ? 'bg-zinc-50/90' : 'hover:bg-zinc-50/60'
                         }`}
                       >
-                        <td className="px-3.5 py-2.5 align-middle">
-                          <div className="font-mono-tabular text-[13px] font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                        <td className="px-2.5 py-1.5 align-middle">
+                          <div className="font-mono-tabular text-[13px] font-semibold text-zinc-900 whitespace-nowrap">
                             {vehicle.plate}
                           </div>
                           {vehicle.note && (
-                            <p className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
+                            <p className="text-[11px] leading-snug text-zinc-500">
                               Not: {vehicle.note}
                             </p>
                           )}
                         </td>
 
-                        <td className="px-3 py-2.5 text-right align-middle font-mono-tabular text-xs text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
+                        <td className="px-2 py-1.5 text-right align-middle font-mono-tabular text-xs text-zinc-600 whitespace-nowrap">
                           {formatDecimalTr(vehicle.rate, 2)}
                         </td>
 
-                        <td className="px-3 py-2 align-middle">
+                        <td className="px-2 py-1 align-middle">
                           <div className="relative flex items-center">
                             <input
                               ref={(el) => {
@@ -269,10 +267,10 @@ export function FuelTable({
                               }
                               aria-label={`${vehicle.plate} KM girişi`}
                               placeholder="0"
-                              className={`h-9 w-24 rounded-[2px] border px-2.5 pr-7 text-right font-mono-tabular text-sm transition-colors focus:outline-none ${
+                              className={`h-8 w-20 rounded-[2px] border px-2 pr-6 text-right font-mono-tabular text-sm transition-colors focus:outline-none ${
                                 isActive
-                                  ? 'border-zinc-400 bg-white font-semibold text-zinc-900 focus:border-zinc-900 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-300'
-                                  : 'border-zinc-200 bg-white text-zinc-700 placeholder:text-zinc-300 focus:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:placeholder:text-zinc-600'
+                                  ? 'border-zinc-400 bg-white font-semibold text-zinc-900 focus:border-zinc-900'
+                                  : 'border-zinc-200 bg-white text-zinc-700 placeholder:text-zinc-300 focus:border-zinc-600'
                               }`}
                             />
                             {rawKm && (
@@ -280,30 +278,28 @@ export function FuelTable({
                                 type="button"
                                 onClick={() => onChangeKm(vehicle.id, '')}
                                 aria-label={`${vehicle.plate} KM temizle`}
-                                className="absolute right-1.5 flex h-6 w-6 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                                className="absolute right-1 flex h-5 w-5 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700 cursor-pointer"
                               >
-                                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                <X className="h-3 w-3" aria-hidden="true" />
                               </button>
                             )}
                           </div>
                         </td>
 
-                        <td className="px-3 py-2.5 text-right align-middle font-mono-tabular text-xs whitespace-nowrap">
+                        <td className="px-2 py-1.5 text-right align-middle font-mono-tabular text-xs whitespace-nowrap">
                           {calc ? (
-                            <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                            <span className="font-semibold text-zinc-900">
                               {calc.exactLtFormatted}
                             </span>
                           ) : (
-                            <span className="text-zinc-300 dark:text-zinc-600">
-                              0,00
-                            </span>
+                            <span className="text-zinc-300">0,00</span>
                           )}
                         </td>
 
-                        <td className="px-3.5 py-2.5 align-middle">
+                        <td className="px-2.5 py-1.5 align-middle">
                           {calc ? (
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-mono-tabular text-xs text-zinc-800 dark:text-zinc-200 whitespace-nowrap">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="font-mono-tabular text-xs text-zinc-800 whitespace-nowrap">
                                 {calc.line1}
                               </span>
                               <button
@@ -312,29 +308,30 @@ export function FuelTable({
                                   handleCopy(`l1-${vehicle.id}`, calc.line1)
                                 }
                                 aria-label={`${vehicle.plate} kısa satırı kopyala`}
-                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+                                className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 cursor-pointer"
                               >
                                 {copiedKey === `l1-${vehicle.id}` ? (
                                   <Check
-                                    className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                                    className="h-3 w-3 text-emerald-700"
                                     aria-hidden="true"
                                   />
                                 ) : (
-                                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <Copy
+                                    className="h-3 w-3"
+                                    aria-hidden="true"
+                                  />
                                 )}
                               </button>
                             </div>
                           ) : (
-                            <span className="text-xs text-zinc-300 dark:text-zinc-700">
-                              —
-                            </span>
+                            <span className="text-xs text-zinc-300">—</span>
                           )}
                         </td>
 
-                        <td className="px-3.5 py-2.5 align-middle">
+                        <td className="px-2.5 py-1.5 align-middle">
                           {calc ? (
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs text-zinc-700 dark:text-zinc-300">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="text-xs text-zinc-700">
                                 {calc.line2}
                               </span>
                               <button
@@ -343,22 +340,23 @@ export function FuelTable({
                                   handleCopy(`l2-${vehicle.id}`, calc.line2)
                                 }
                                 aria-label={`${vehicle.plate} şoför mesajını kopyala`}
-                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+                                className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 cursor-pointer"
                               >
                                 {copiedKey === `l2-${vehicle.id}` ? (
                                   <Check
-                                    className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                                    className="h-3 w-3 text-emerald-700"
                                     aria-hidden="true"
                                   />
                                 ) : (
-                                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <Copy
+                                    className="h-3 w-3"
+                                    aria-hidden="true"
+                                  />
                                 )}
                               </button>
                             </div>
                           ) : (
-                            <span className="text-xs text-zinc-300 dark:text-zinc-700">
-                              —
-                            </span>
+                            <span className="text-xs text-zinc-300">—</span>
                           )}
                         </td>
                       </tr>
@@ -370,7 +368,7 @@ export function FuelTable({
           </div>
 
           {/* Mobile Touch-First Card List */}
-          <div className="space-y-2.5 md:hidden">
+          <div className="space-y-1.5 md:hidden">
             {filteredVehicles.map((vehicle, idx) => {
               const rawKm = kmEntries[vehicle.id] ?? '';
               const calc = calculateVehicleFuel(vehicle, rawKm);
@@ -379,49 +377,49 @@ export function FuelTable({
               return (
                 <div
                   key={vehicle.id}
-                  className={`rounded-[2px] border p-3.5 transition-colors ${
+                  className={`rounded-[2px] border p-2.5 transition-colors ${
                     isActive
-                      ? 'border-zinc-400 bg-white dark:border-zinc-600 dark:bg-zinc-900'
-                      : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900'
+                      ? 'border-zinc-400 bg-white'
+                      : 'border-zinc-200 bg-white'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono-tabular text-base font-bold text-zinc-900 dark:text-zinc-100">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono-tabular text-sm font-bold text-zinc-900">
                           {vehicle.plate}
                         </span>
                         <span className="text-xs text-zinc-400" aria-hidden="true">
                           ·
                         </span>
-                        <span className="font-mono-tabular text-xs text-zinc-500 dark:text-zinc-400">
+                        <span className="font-mono-tabular text-xs text-zinc-500">
                           % {formatDecimalTr(vehicle.rate, 2)}
                         </span>
                       </div>
                       {vehicle.note && (
-                        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                        <p className="text-xs text-zinc-500">
                           Not: {vehicle.note}
                         </p>
                       )}
                     </div>
 
                     <div className="text-right shrink-0">
-                      <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
-                        LT
-                      </div>
+                      <div className="text-[10px] text-zinc-400">LT</div>
                       <div
-                        className={`font-mono-tabular text-sm ${
+                        className={`font-mono-tabular text-xs ${
                           isActive
-                            ? 'font-bold text-zinc-900 dark:text-zinc-100'
-                            : 'text-zinc-400 dark:text-zinc-600'
+                            ? 'font-bold text-zinc-900'
+                            : 'text-zinc-400'
                         }`}
                       >
-                        {calc ? `${calc.roundedLt} LT (${calc.exactLtFormatted})` : '0,00'}
+                        {calc
+                          ? `${calc.roundedLt} LT (${calc.exactLtFormatted})`
+                          : '0,00'}
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center gap-2">
+                  <div className="mt-2 flex items-center gap-2">
                     <label
                       htmlFor={`mobile-km-${vehicle.id}`}
                       className="sr-only"
@@ -442,25 +440,25 @@ export function FuelTable({
                           handleKeyNavigation(e, idx, mobileInputRefs)
                         }
                         placeholder="KM girin (ör. 100)"
-                        className="h-11 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 pr-10 font-mono-tabular text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-300"
+                        className="h-9 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-2.5 pr-8 font-mono-tabular text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none"
                       />
                       {rawKm && (
                         <button
                           type="button"
                           onClick={() => onChangeKm(vehicle.id, '')}
                           aria-label={`${vehicle.plate} KM temizle`}
-                          className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                          className="absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-[2px] text-zinc-400 hover:text-zinc-700"
                         >
-                          <X className="h-4 w-4" aria-hidden="true" />
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       )}
                     </div>
                   </div>
 
                   {calc && (
-                    <div className="mt-3 space-y-2 border-t border-zinc-100 pt-2.5 dark:border-zinc-800">
+                    <div className="mt-2 space-y-1.5 border-t border-zinc-100 pt-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono-tabular text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                        <span className="font-mono-tabular text-xs font-medium text-zinc-800">
                           {calc.line1}
                         </span>
                         <button
@@ -469,19 +467,19 @@ export function FuelTable({
                             handleCopy(`m-l1-${vehicle.id}`, calc.line1)
                           }
                           aria-label={`${vehicle.plate} kısa satırı kopyala`}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-zinc-200 px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                          className="inline-flex min-h-[32px] items-center gap-1 rounded-[2px] border border-zinc-200 px-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
                         >
                           {copiedKey === `m-l1-${vehicle.id}` ? (
                             <>
                               <Check
-                                className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                                className="h-3 w-3 text-emerald-700"
                                 aria-hidden="true"
                               />
                               <span>Kopyalandı</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                              <Copy className="h-3 w-3" aria-hidden="true" />
                               <span>Kopyala</span>
                             </>
                           )}
@@ -489,7 +487,7 @@ export function FuelTable({
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs text-zinc-600 dark:text-zinc-400">
+                        <span className="text-xs text-zinc-600">
                           {calc.line2}
                         </span>
                         <button
@@ -498,19 +496,19 @@ export function FuelTable({
                             handleCopy(`m-l2-${vehicle.id}`, calc.line2)
                           }
                           aria-label={`${vehicle.plate} şoför mesajını kopyala`}
-                          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-[2px] border border-zinc-200 px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                          className="inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-[2px] border border-zinc-200 px-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
                         >
                           {copiedKey === `m-l2-${vehicle.id}` ? (
                             <>
                               <Check
-                                className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                                className="h-3 w-3 text-emerald-700"
                                 aria-hidden="true"
                               />
                               <span>Kopyalandı</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                              <Copy className="h-3 w-3" aria-hidden="true" />
                               <span>Şoför</span>
                             </>
                           )}

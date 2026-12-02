@@ -7,18 +7,6 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
-    }
-
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
     function incoming() {
       return request.resource.data;
     }
@@ -35,9 +23,9 @@ service cloud.firestore {
       return plate is string && plate.size() >= 2 && plate.size() <= 20 && plate.matches('^[A-Z0-9_\\-]+$');
     }
 
-    function isValidVehicle(data, userId, vehicleId) {
-      return data.keys().hasAll(['id', 'plate', 'rate', 'note', 'order', 'ownerId', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['id', 'plate', 'rate', 'note', 'order', 'ownerId', 'createdAt', 'updatedAt'])
+    function isValidVehicle(data, vehicleId) {
+      return data.keys().hasAll(['id', 'plate', 'rate', 'note', 'order', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'plate', 'rate', 'note', 'order', 'createdAt', 'updatedAt'])
         && isValidPlate(data.id)
         && isValidPlate(data.plate)
         && data.id == vehicleId
@@ -50,40 +38,28 @@ service cloud.firestore {
         && data.order is number
         && data.order >= 0
         && data.order <= 10000
-        && data.ownerId is string
-        && data.ownerId.size() >= 1
-        && data.ownerId.size() <= 128
-        && data.ownerId == userId
-        && data.ownerId == request.auth.uid
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
 
-    match /users/{userId}/vehicles/{vehicleId} {
-      allow get: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(vehicleId);
-      allow list: if isOwner(userId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+    match /vehicles/{vehicleId} {
+      allow get: if isValidId(vehicleId);
+      allow list: if existing().rate > 0;
 
-      allow create: if isOwner(userId)
-        && isVerifiedUser()
-        && isValidId(userId)
-        && isValidId(vehicleId)
-        && isValidVehicle(incoming(), userId, vehicleId)
+      allow create: if isValidId(vehicleId)
+        && isValidVehicle(incoming(), vehicleId)
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
-      allow update: if isOwner(userId)
-        && isVerifiedUser()
-        && isValidId(userId)
-        && isValidId(vehicleId)
-        && isValidVehicle(incoming(), userId, vehicleId)
-        && incoming().ownerId == existing().ownerId
+      allow update: if isValidId(vehicleId)
+        && isValidVehicle(incoming(), vehicleId)
         && incoming().id == existing().id
         && incoming().plate == existing().plate
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['rate', 'note', 'order', 'updatedAt']);
 
-      allow delete: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(vehicleId);
+      allow delete: if isValidId(vehicleId);
     }
   }
 }

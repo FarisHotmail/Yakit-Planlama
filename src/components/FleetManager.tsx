@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import {
   Check,
-  Cloud,
   Download,
-  LogIn,
   Pencil,
   Plus,
   RotateCcw,
@@ -19,9 +17,7 @@ import { FleetImportPanel } from './FleetImportPanel';
 
 interface FleetManagerProps {
   fleet: Vehicle[];
-  userEmail: string | null;
   isSyncing: boolean;
-  onSignIn: () => Promise<void>;
   onAddVehicle: (vehicle: Vehicle) => Promise<void> | void;
   onUpdateVehicle: (
     id: string,
@@ -37,9 +33,7 @@ interface FleetManagerProps {
 
 export function FleetManager({
   fleet,
-  userEmail,
   isSyncing,
-  onSignIn,
   onAddVehicle,
   onUpdateVehicle,
   onDeleteVehicle,
@@ -97,7 +91,7 @@ export function FleetManager({
 
       setPlateInput('');
       setNoteInput('');
-      showStatus(`${normalizedPlate} kaydedildi.`);
+      showStatus(`${normalizedPlate} Firebase veritabanına kaydedildi.`);
     } catch (err) {
       setFormError(
         err instanceof Error ? err.message : 'Araç kaydedilirken hata oluştu.'
@@ -157,22 +151,22 @@ export function FleetManager({
   };
 
   return (
-    <section aria-label="Filo yönetimi" className="mx-auto max-w-4xl space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <section aria-label="Filo yönetimi" className="mx-auto max-w-5xl space-y-3">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-lg font-bold tracking-tight text-zinc-900">
             Filo Yönetimi
           </h1>
-          <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
-            Plaka ve % oranlarını Firebase veritabanında saklayın veya Excel ile içe aktarın.
+          <p className="text-xs text-zinc-500">
+            Plaka ve % oranları Firebase veritabanında saklanır; Excel veya kopyala-yapıştır ile içe aktarabilirsiniz.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0 sm:flex-nowrap">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0 sm:flex-nowrap">
           <button
             type="button"
             onClick={() => setShowImportPanel((prev) => !prev)}
-            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>İçe Aktar</span>
@@ -181,7 +175,7 @@ export function FleetManager({
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Excel İndir</span>
@@ -197,14 +191,14 @@ export function FleetManager({
                   setConfirmRestore(false);
                   showStatus('Varsayılan 31 araçlık liste geri yüklendi.');
                 }}
-                className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-[2px] bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 cursor-pointer"
+                className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-[2px] bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 cursor-pointer"
               >
                 Onayla
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmRestore(false)}
-                className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-[2px] border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 cursor-pointer"
+                className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-[2px] border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-50 cursor-pointer"
               >
                 İptal
               </button>
@@ -213,51 +207,13 @@ export function FleetManager({
             <button
               type="button"
               onClick={() => setConfirmRestore(true)}
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Varsayılana Dön</span>
             </button>
           )}
         </div>
-      </div>
-
-      {/* Firebase Account Connection Banner */}
-      <div className="flex flex-col gap-3 rounded-[2px] border border-zinc-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex items-start gap-3">
-          <Cloud
-            className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600 dark:text-zinc-400"
-            aria-hidden="true"
-          />
-          <div className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {userEmail ? (
-              <>
-                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-                  Firebase Veritabanı Bağlı
-                </span>{' '}
-                · {userEmail} hesabıyla buluta kaydediliyor.
-              </>
-            ) : (
-              <>
-                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-                  Yerel Mod
-                </span>{' '}
-                · Plaka ve % verilerini Firebase bulutunda saklamak için Google hesabınızla giriş yapın.
-              </>
-            )}
-          </div>
-        </div>
-
-        {!userEmail && (
-          <button
-            type="button"
-            onClick={() => void onSignIn()}
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-900 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
-            <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Google ile Giriş Yap</span>
-          </button>
-        )}
       </div>
 
       {/* Excel / Copy-Paste Import Panel */}
@@ -272,16 +228,16 @@ export function FleetManager({
       {/* Add Vehicle Form */}
       <form
         onSubmit={(e) => void handleAddSubmit(e)}
-        className="rounded-[2px] border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+        className="rounded-[2px] border border-zinc-200 bg-white p-3"
       >
-        <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <h2 className="text-sm font-semibold text-zinc-900">
           Yeni Araç Ekle
         </h2>
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-12">
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-12">
           <div className="sm:col-span-3">
             <label
               htmlFor="new-plate"
-              className="block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              className="block text-xs font-medium text-zinc-600"
             >
               Plaka
             </label>
@@ -291,14 +247,14 @@ export function FleetManager({
               value={plateInput}
               onChange={(e) => setPlateInput(e.target.value)}
               placeholder="35ABC123"
-              className="mt-1 h-11 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 font-mono-tabular text-sm uppercase text-zinc-900 focus:border-zinc-900 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              className="mt-1 h-9 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-2.5 font-mono-tabular text-sm uppercase text-zinc-900 focus:border-zinc-900 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="sm:col-span-2">
             <label
               htmlFor="new-rate"
-              className="block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              className="block text-xs font-medium text-zinc-600"
             >
               Oran (%)
             </label>
@@ -309,14 +265,14 @@ export function FleetManager({
               value={rateInput}
               onChange={(e) => setRateInput(e.target.value)}
               placeholder="0,22"
-              className="mt-1 h-11 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 font-mono-tabular text-sm text-zinc-900 focus:border-zinc-900 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              className="mt-1 h-9 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-2.5 font-mono-tabular text-sm text-zinc-900 focus:border-zinc-900 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="sm:col-span-5">
             <label
               htmlFor="new-note"
-              className="block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              className="block text-xs font-medium text-zinc-600"
             >
               Not (İsteğe Bağlı)
             </label>
@@ -327,7 +283,7 @@ export function FleetManager({
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}
               placeholder="Ör. 10 LT borcum var."
-              className="mt-1 h-11 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 text-sm text-zinc-900 focus:border-zinc-900 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              className="mt-1 h-9 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 px-2.5 text-sm text-zinc-900 focus:border-zinc-900 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -335,50 +291,44 @@ export function FleetManager({
             <button
               type="submit"
               disabled={isSyncing}
-              className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-[2px] bg-zinc-900 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer"
+              className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[2px] bg-zinc-900 px-3 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 cursor-pointer"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Ekle</span>
             </button>
           </div>
         </div>
 
         {formError && (
-          <p
-            role="alert"
-            className="mt-2.5 text-xs font-medium text-red-700 dark:text-red-400"
-          >
+          <p role="alert" className="mt-2 text-xs font-medium text-red-700">
             {formError}
           </p>
         )}
         {statusMessage && (
-          <p
-            role="status"
-            className="mt-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
-          >
+          <p role="status" className="mt-2 text-xs font-medium text-emerald-700">
             {statusMessage}
           </p>
         )}
       </form>
 
       {/* Fleet List */}
-      <div className="overflow-hidden rounded-[2px] border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="border-b border-zinc-200 bg-zinc-50 px-4 py-3 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
+      <div className="overflow-hidden rounded-[2px] border border-zinc-200 bg-white">
+        <div className="border-b border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-500">
           Kayıtlı Araçlar ({fleet.length})
         </div>
 
-        <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
+        <ul className="divide-y divide-zinc-100">
           {fleet.map((vehicle) => {
             const isEditing = editingId === vehicle.id;
 
             return (
               <li
                 key={vehicle.id}
-                className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
               >
                 {isEditing ? (
                   <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
-                    <span className="font-mono-tabular text-sm font-bold text-zinc-900 dark:text-zinc-100 sm:w-28">
+                    <span className="font-mono-tabular text-sm font-bold text-zinc-900 sm:w-28">
                       {vehicle.plate}
                     </span>
                     <input
@@ -387,7 +337,7 @@ export function FleetManager({
                       value={editRate}
                       onChange={(e) => setEditRate(e.target.value)}
                       aria-label={`${vehicle.plate} oranı`}
-                      className="h-10 w-full rounded-[2px] border border-zinc-300 px-2.5 font-mono-tabular text-sm sm:w-24 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      className="h-8 w-full rounded-[2px] border border-zinc-300 px-2 font-mono-tabular text-sm sm:w-24"
                     />
                     <input
                       type="text"
@@ -396,7 +346,7 @@ export function FleetManager({
                       onChange={(e) => setEditNote(e.target.value)}
                       placeholder="Araç notu..."
                       aria-label={`${vehicle.plate} notu`}
-                      className="h-10 flex-1 rounded-[2px] border border-zinc-300 px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      className="h-8 flex-1 rounded-[2px] border border-zinc-300 px-2 text-sm"
                     />
                     <div className="flex items-center gap-1.5">
                       <button
@@ -404,7 +354,7 @@ export function FleetManager({
                         disabled={isSyncing}
                         onClick={() => void saveEdit(vehicle.id)}
                         aria-label={`${vehicle.plate} değişiklikleri kaydet`}
-                        className="inline-flex h-10 items-center gap-1 rounded-[2px] bg-zinc-900 px-3 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-900 cursor-pointer"
+                        className="inline-flex h-8 items-center gap-1 rounded-[2px] bg-zinc-900 px-2.5 text-xs font-medium text-white cursor-pointer"
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Kaydet</span>
@@ -413,7 +363,7 @@ export function FleetManager({
                         type="button"
                         onClick={() => setEditingId(null)}
                         aria-label={`${vehicle.plate} düzenlemeyi iptal et`}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-600 dark:border-zinc-700 dark:text-zinc-300 cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-600 cursor-pointer"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -422,22 +372,19 @@ export function FleetManager({
                 ) : (
                   <>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono-tabular text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-tabular text-sm font-semibold text-zinc-900">
                           {vehicle.plate}
                         </span>
-                        <span
-                          className="text-zinc-300 dark:text-zinc-600"
-                          aria-hidden="true"
-                        >
+                        <span className="text-zinc-300" aria-hidden="true">
                           ·
                         </span>
-                        <span className="font-mono-tabular text-xs text-zinc-600 dark:text-zinc-400">
+                        <span className="font-mono-tabular text-xs text-zinc-600">
                           Oran: {formatDecimalTr(vehicle.rate, 2)}
                         </span>
                       </div>
                       {vehicle.note && (
-                        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-0.5 text-xs text-zinc-500">
                           Not: {vehicle.note}
                         </p>
                       )}
@@ -448,7 +395,7 @@ export function FleetManager({
                         type="button"
                         onClick={() => startEdit(vehicle)}
                         aria-label={`${vehicle.plate} düzenle`}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-zinc-200 px-3 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] border border-zinc-200 px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Düzenle</span>
@@ -458,9 +405,9 @@ export function FleetManager({
                         disabled={isSyncing}
                         onClick={() => void onDeleteVehicle(vehicle.id)}
                         aria-label={`${vehicle.plate} aracını sil`}
-                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-red-900/50 dark:hover:bg-red-950/30 dark:hover:text-red-400 cursor-pointer"
+                        className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700 cursor-pointer"
                       >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </>
