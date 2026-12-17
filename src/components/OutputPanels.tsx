@@ -24,11 +24,11 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
   return (
     <aside aria-label="Grup çıktıları" className="space-y-2.5">
       {/* Shipment Summary Strip */}
-      <div className="rounded-[2px] border border-zinc-200 bg-white p-3">
-        <h2 className="text-base font-bold tracking-tight text-zinc-900 tabular-nums">
+      <div className="rounded-[2px] border border-[#2E3440] bg-[#20242B] p-3">
+        <h2 className="text-base font-bold tracking-tight text-zinc-100 tabular-nums">
           {summary.shipmentCount} adet sevkiyat var
         </h2>
-        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-zinc-500 tabular-nums">
+        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400 tabular-nums">
           <span>Toplam {summary.totalKm} KM</span>
           <span aria-hidden="true">·</span>
           <span>{summary.totalRoundedLt} LT (yuvarlanmış)</span>
@@ -38,13 +38,13 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
       </div>
 
       {/* Yakıt Onay Grubu */}
-      <div className="rounded-[2px] border border-zinc-200 bg-white p-3">
+      <div className="rounded-[2px] border border-[#2E3440] bg-[#20242B] p-3">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-zinc-900">
+            <h3 className="text-sm font-semibold text-zinc-100">
               Yakıt Onay Grubu
             </h3>
-            <p className="text-[11px] text-zinc-500">
+            <p className="text-[11px] text-zinc-400">
               Toplu onay mesajı formatı
             </p>
           </div>
@@ -52,7 +52,7 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
             type="button"
             disabled={summary.shipmentCount === 0}
             onClick={() => handleCopy('approval', summary.approvalGroupText)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-35 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] bg-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-35 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {copiedTarget === 'approval' ? (
               <>
@@ -68,11 +68,11 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
           </button>
         </div>
 
-        <div className="mt-2 rounded-[2px] border border-zinc-200 bg-zinc-50 p-2.5">
+        <div className="mt-2 rounded-[2px] border border-[#2A303A] bg-[#16191E] p-2.5">
           {summary.shipmentCount > 0 ? (
             <pre
               data-testid="approval-group-output"
-              className="whitespace-pre-wrap break-words font-mono-tabular text-xs leading-relaxed text-zinc-800"
+              className="whitespace-pre-wrap break-words font-mono-tabular text-xs leading-relaxed text-zinc-200"
             >
               {summary.approvalGroupText}
             </pre>
@@ -86,13 +86,13 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
       </div>
 
       {/* Enlog Şoför Grubu */}
-      <div className="rounded-[2px] border border-zinc-200 bg-white p-3">
+      <div className="rounded-[2px] border border-[#2E3440] bg-[#20242B] p-3">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-zinc-900">
+            <h3 className="text-sm font-semibold text-zinc-100">
               Enlog Şoför Grubu
             </h3>
-            <p className="text-[11px] text-zinc-500">
+            <p className="text-[11px] text-zinc-400">
               Araç bazlı tam talep satırları
             </p>
           </div>
@@ -100,12 +100,12 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
             type="button"
             disabled={summary.shipmentCount === 0}
             onClick={() => handleCopy('driver', summary.driverGroupText)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-35 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[#343B46] bg-[#252A32] px-3 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:bg-[#2F3540] disabled:cursor-not-allowed disabled:opacity-35 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {copiedTarget === 'driver' ? (
               <>
                 <Check
-                  className="h-3.5 w-3.5 text-emerald-700"
+                  className="h-3.5 w-3.5 text-emerald-400"
                   aria-hidden="true"
                 />
                 <span>Kopyalandı</span>
@@ -119,15 +119,15 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
           </button>
         </div>
 
-        <div className="mt-2 rounded-[2px] border border-zinc-200 bg-zinc-50 p-2.5">
+        <div className="mt-2 rounded-[2px] border border-[#2A303A] bg-[#16191E] p-2.5">
           {summary.shipmentCount > 0 ? (
             <div data-testid="driver-group-output" className="space-y-1.5">
               {summary.items.map((item) => (
                 <div
                   key={item.vehicle.id}
-                  className="flex items-start justify-between gap-2 border-b border-zinc-200/70 pb-1.5 last:border-b-0 last:pb-0"
+                  className="flex items-start justify-between gap-2 border-b border-[#262B34] pb-1.5 last:border-b-0 last:pb-0"
                 >
-                  <p className="font-mono-tabular text-xs leading-relaxed text-zinc-800">
+                  <p className="font-mono-tabular text-xs leading-relaxed text-zinc-200">
                     {item.line2}
                   </p>
                   <button
@@ -136,11 +136,11 @@ export function OutputPanels({ summary }: OutputPanelsProps) {
                       handleCopy(`drv-${item.vehicle.id}`, item.line2)
                     }
                     aria-label={`${item.vehicle.plate} Enlog mesajını kopyala`}
-                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 bg-white text-zinc-500 transition-colors hover:text-zinc-900 cursor-pointer"
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-[#343B46] bg-[#20242B] text-zinc-400 transition-colors hover:text-zinc-100 cursor-pointer"
                   >
                     {copiedTarget === `drv-${item.vehicle.id}` ? (
                       <Check
-                        className="h-3.5 w-3.5 text-emerald-700"
+                        className="h-3.5 w-3.5 text-emerald-400"
                         aria-hidden="true"
                       />
                     ) : (

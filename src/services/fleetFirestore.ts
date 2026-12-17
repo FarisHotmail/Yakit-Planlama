@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDocs,
   onSnapshot,
   query,
   serverTimestamp,
@@ -220,3 +221,123 @@ export async function syncVehiclesBatchToFirestore(
     handleFirestoreError(error, OperationType.WRITE, VEHICLES_COLLECTION);
   }
 }
+
+export async function reorderVehiclesInFirestore(
+  orderUpdates: Array<{ id: string; order: number }>
+): Promise<void> {
+  if (orderUpdates.length === 0) return;
+
+  let batch = writeBatch(db);
+  let opCount = 0;
+
+  try {
+    for (const item of orderUpdates) {
+      const docRef = doc(db, VEHICLES_COLLECTION, item.id);
+      batch.update(docRef, {
+        order: Math.max(0, Math.min(10000, Math.round(item.order))),
+        updatedAt: serverTimestamp(),
+      });
+      opCount++;
+      if (opCount >= 400) {
+        await batch.commit();
+        batch = writeBatch(db);
+        opCount = 0;
+      }
+    }
+
+    if (opCount > 0) {
+      await batch.commit();
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, VEHICLES_COLLECTION);
+  }
+}
+
+/**
+ * Deletes every existing vehicle document in Firestore first,
+ * then writes all newly pasted vehicles in sequential order.
+ */
+export async function replaceAllVehiclesInFirestore(
+  incomingVehicles: Vehicle[]
+): Promise<void> {
+  const preparedVehicles: Array<{
+    plate: string;
+    rate: number;
+    note: string;
+    order: number;
+  }> = [];
+
+  for (let i = 0; i < incomingVehicles.length; i++) {
+    const item = incomingVehicles[i];
+    const plate = normalizePlateForDb(item.plate);
+    if (!isValidPlateForDb(plate)) continue;
+    preparedVehicles.push({
+      plate,
+      rate: sanitizeRate(item.rate),
+      note: sanitizeNote(item.note),
+      order: Math.max(0, Math.min(10000, preparedVehicles.length)),
+    });
+  }
+
+  if (preparedVehicles.length === 0) {
+    throw new Error('Kaydedilecek geçerli araç bulunamadı.');
+  }
+
+  // Step 1: Fetch and delete ALL existing vehicle records first
+  try {
+    const snapshot = await getDocs(
+      query(collection(db, VEHICLES_COLLECTION), where('rate', '>', 0))
+    );
+
+    let deleteBatch = writeBatch(db);
+    let deleteCount = 0;
+
+    for (const docSnap of snapshot.docs) {
+      deleteBatch.delete(docSnap.ref);
+      deleteCount++;
+      if (deleteCount >= 400) {
+        await deleteBatch.commit();
+        deleteBatch = writeBatch(db);
+        deleteCount = 0;
+      }
+    }
+
+    if (deleteCount > 0) {
+      await deleteBatch.commit();
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, VEHICLES_COLLECTION);
+  }
+
+  // Step 2: Save all new vehicles after deletion has completed
+  try {
+    let createBatch = writeBatch(db);
+    let createCount = 0;
+
+    for (const entry of preparedVehicles) {
+      const docRef = doc(db, VEHICLES_COLLECTION, entry.plate);
+      createBatch.set(docRef, {
+        id: entry.plate,
+        plate: entry.plate,
+        rate: entry.rate,
+        note: entry.note,
+        order: entry.order,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      createCount++;
+      if (createCount >= 400) {
+        await createBatch.commit();
+        createBatch = writeBatch(db);
+        createCount = 0;
+      }
+    }
+
+    if (createCount > 0) {
+      await createBatch.commit();
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, VEHICLES_COLLECTION);
+  }
+}
+

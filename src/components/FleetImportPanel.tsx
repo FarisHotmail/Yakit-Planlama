@@ -80,13 +80,13 @@ export function FleetImportPanel({
   };
 
   return (
-    <div className="rounded-[2px] border border-zinc-300 bg-white p-3">
-      <div className="flex items-center justify-between gap-2 border-b border-zinc-200 pb-2">
+    <div className="rounded-[2px] border border-[#343B46] bg-[#20242B] p-3">
+      <div className="flex items-center justify-between gap-2 border-b border-[#2E3440] pb-2">
         <div>
-          <h2 className="text-sm font-semibold text-zinc-900">
+          <h2 className="text-sm font-semibold text-zinc-100">
             Excel veya Kopyala-Yapıştır ile İçe Aktar
           </h2>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-zinc-400">
             Plaka ve % oranlarını topluca içe aktarıp Firebase veritabanına kaydedin.
           </p>
         </div>
@@ -95,7 +95,7 @@ export function FleetImportPanel({
           type="button"
           onClick={onClose}
           aria-label="İçe aktarma panelini kapat"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-zinc-200 text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 cursor-pointer"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#343B46] bg-[#252A32] text-zinc-400 hover:bg-[#2F3540] hover:text-zinc-100 cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -105,7 +105,7 @@ export function FleetImportPanel({
       <div
         role="tablist"
         aria-label="İçe aktarma yöntemi"
-        className="mt-2.5 grid w-full grid-cols-2 gap-1 rounded-[2px] border border-zinc-200 bg-zinc-100/80 p-0.5 sm:inline-flex sm:w-auto"
+        className="mt-2.5 grid w-full grid-cols-2 gap-1 rounded-[2px] border border-[#2E3440] bg-[#16191E] p-0.5 sm:inline-flex sm:w-auto"
       >
         <button
           type="button"
@@ -118,8 +118,8 @@ export function FleetImportPanel({
           }}
           className={`inline-flex min-h-[32px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
             importMode === 'excel'
-              ? 'bg-white text-zinc-900 shadow-xs'
-              : 'text-zinc-600 hover:text-zinc-900'
+              ? 'bg-[#2A303B] text-zinc-100'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <FileSpreadsheet className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -139,8 +139,8 @@ export function FleetImportPanel({
           }}
           className={`inline-flex min-h-[32px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
             importMode === 'paste'
-              ? 'bg-white text-zinc-900 shadow-xs'
-              : 'text-zinc-600 hover:text-zinc-900'
+              ? 'bg-[#2A303B] text-zinc-100'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <ClipboardPaste className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -164,21 +164,21 @@ export function FleetImportPanel({
               const file = e.dataTransfer.files?.[0];
               if (file) void handleExcelFile(file);
             }}
-            className="flex flex-col items-center justify-center rounded-[2px] border border-dashed border-zinc-300 bg-zinc-50 px-3 py-4 text-center"
+            className="flex flex-col items-center justify-center rounded-[2px] border border-dashed border-[#343B46] bg-[#16191E] px-3 py-4 text-center"
           >
             <Upload className="h-5 w-5 text-zinc-400" aria-hidden="true" />
-            <p className="mt-1.5 text-xs font-medium text-zinc-800">
+            <p className="mt-1.5 text-xs font-medium text-zinc-200">
               {fileName
                 ? `Seçilen dosya: ${fileName}`
                 : 'Excel dosyanızı (.xls, .xlsx) buraya sürükleyin veya seçin'}
             </p>
-            <p className="mt-0.5 text-[11px] text-zinc-500">
+            <p className="mt-0.5 text-[11px] text-zinc-400">
               Beklenen sütunlar: PLAKA ve % (ör. 35BKY107 | 0,22)
             </p>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="mt-2.5 inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 cursor-pointer"
+              className="mt-2.5 inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[#343B46] bg-[#252A32] px-3.5 py-1.5 text-xs font-semibold text-zinc-100 hover:bg-[#2F3540] cursor-pointer"
             >
               Dosya Seç
             </button>
@@ -188,7 +188,7 @@ export function FleetImportPanel({
         <div className="mt-2.5">
           <label
             htmlFor="paste-fleet-input"
-            className="block text-xs font-medium text-zinc-700"
+            className="block text-xs font-medium text-zinc-300"
           >
             Excel veya tablodan kopyaladığınız PLAKA ve % satırlarını yapıştırın
           </label>
@@ -198,28 +198,28 @@ export function FleetImportPanel({
             value={pasteText}
             onChange={(e) => handlePasteChange(e.target.value)}
             placeholder={`PLAKA\t%\n35BKY107\t0,22\n35BLD792\t0,22\n34FUH567\t0,24`}
-            className="mt-1 w-full rounded-[2px] border border-zinc-200 bg-zinc-50 p-2.5 font-mono-tabular text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none"
+            className="mt-1 w-full rounded-[2px] border border-[#2E3440] bg-[#16191E] p-2.5 font-mono-tabular text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
           />
-          <p className="mt-1 text-[11px] text-zinc-500">
+          <p className="mt-1 text-[11px] text-zinc-400">
             Sekme (Excel kopyası), boşluk veya noktalı virgül ile ayrılmış satırlar desteklenir.
           </p>
         </div>
       )}
 
       {parseError && (
-        <p role="alert" className="mt-2 text-xs font-medium text-red-700">
+        <p role="alert" className="mt-2 text-xs font-medium text-red-400">
           {parseError}
         </p>
       )}
 
       {parseResult && (
-        <div className="mt-3 space-y-2 border-t border-zinc-200 pt-2.5">
+        <div className="mt-3 space-y-2 border-t border-[#2E3440] pt-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-zinc-900 tabular-nums">
+            <span className="font-semibold text-zinc-100 tabular-nums">
               {parseResult.vehicles.length} araç algılandı
             </span>
             {parseResult.skippedRows.length > 0 && (
-              <span className="text-amber-700 tabular-nums">
+              <span className="text-amber-400 tabular-nums">
                 {parseResult.skippedRows.length} geçersiz satır atlandı
               </span>
             )}
@@ -227,25 +227,25 @@ export function FleetImportPanel({
 
           {parseResult.vehicles.length > 0 && (
             <>
-              <div className="max-h-44 overflow-y-auto rounded-[2px] border border-zinc-200">
+              <div className="max-h-44 overflow-y-auto rounded-[2px] border border-[#2E3440] bg-[#16191E]">
                 <table className="w-full border-collapse text-left text-xs">
-                  <thead className="sticky top-0 bg-zinc-50 text-[11px] font-semibold text-zinc-500">
-                    <tr className="border-b border-zinc-200">
+                  <thead className="sticky top-0 bg-[#1B1E24] text-[11px] font-semibold text-zinc-400">
+                    <tr className="border-b border-[#2E3440]">
                       <th className="px-2.5 py-1.5">PLAKA</th>
                       <th className="px-2.5 py-1.5 text-right">%</th>
                       <th className="px-2.5 py-1.5">NOT</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-100">
+                  <tbody className="divide-y divide-[#262B34]">
                     {parseResult.vehicles.map((v) => (
                       <tr key={v.plate}>
-                        <td className="px-2.5 py-1 font-mono-tabular font-semibold text-zinc-900">
+                        <td className="px-2.5 py-1 font-mono-tabular font-semibold text-zinc-100">
                           {v.plate}
                         </td>
-                        <td className="px-2.5 py-1 text-right font-mono-tabular text-zinc-700">
+                        <td className="px-2.5 py-1 text-right font-mono-tabular text-zinc-300">
                           {formatDecimalTr(v.rate, 2)}
                         </td>
-                        <td className="px-2.5 py-1 text-zinc-500">
+                        <td className="px-2.5 py-1 text-zinc-400">
                           {v.note || '—'}
                         </td>
                       </tr>
@@ -259,7 +259,7 @@ export function FleetImportPanel({
                   type="button"
                   disabled={isSaving}
                   onClick={() => void handleConfirm('merge')}
-                  className="inline-flex min-h-[36px] items-center justify-center rounded-[2px] border border-zinc-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-50 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex min-h-[36px] items-center justify-center rounded-[2px] border border-[#343B46] bg-[#252A32] px-3.5 py-1.5 text-xs font-semibold text-zinc-100 hover:bg-[#2F3540] disabled:opacity-50 cursor-pointer"
                 >
                   Mevcut Listeye Ekle / Güncelle
                 </button>
@@ -267,7 +267,7 @@ export function FleetImportPanel({
                   type="button"
                   disabled={isSaving}
                   onClick={() => void handleConfirm('replace')}
-                  className="inline-flex min-h-[36px] items-center justify-center rounded-[2px] bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex min-h-[36px] items-center justify-center rounded-[2px] bg-zinc-200 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-white disabled:opacity-50 cursor-pointer"
                 >
                   Mevcut Listeyi Değiştir
                 </button>
