@@ -87,7 +87,7 @@ export function TableUpdateModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2.5 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-2.5 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget && !busy) {
           onClose();
@@ -98,18 +98,18 @@ export function TableUpdateModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="table-update-modal-title"
-        className="w-full max-w-2xl rounded-[2px] border border-[#343B46] bg-[#20242B] text-zinc-100 shadow-2xl"
+        className="w-full max-w-2xl rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#2E3440] bg-[#242932] px-3 py-2.5">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-main)] bg-[var(--bg-subtle)] px-3 py-2.5">
           <div className="flex items-center gap-2 min-w-0">
             <ClipboardPaste
-              className="h-4 w-4 text-zinc-300 shrink-0"
+              className="h-4 w-4 text-[var(--text-secondary)] shrink-0"
               aria-hidden="true"
             />
             <h2
               id="table-update-modal-title"
-              className="text-sm font-semibold text-zinc-100 truncate"
+              className="text-sm font-semibold text-[var(--text-primary)] truncate"
             >
               Tabloyu Güncelle
             </h2>
@@ -119,7 +119,7 @@ export function TableUpdateModal({
             onClick={onClose}
             disabled={busy}
             aria-label="Kapat"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] text-zinc-400 transition-colors hover:bg-[#2F3540] hover:text-zinc-100 disabled:opacity-40 cursor-pointer shrink-0"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-btn-hover)] hover:text-[var(--text-primary)] disabled:opacity-40 cursor-pointer shrink-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -127,14 +127,14 @@ export function TableUpdateModal({
 
         {/* Body */}
         <div className="space-y-3 p-3">
-          <div className="flex items-start gap-2 rounded-[2px] border border-amber-500/30 bg-amber-950/30 px-2.5 py-2 text-xs text-amber-200/90">
+          <div className="flex items-start gap-2 rounded-[2px] border border-[var(--border-warn)] bg-[var(--bg-warn)] px-2.5 py-2 text-xs text-[var(--text-warn)]">
             <AlertTriangle
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400"
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-warn-icon)]"
               aria-hidden="true"
             />
             <p className="leading-relaxed">
               Onayladığınızda veritabanındaki mevcut{' '}
-              <strong className="font-semibold text-amber-100 tabular-nums">
+              <strong className="font-semibold text-[var(--text-warn-strong)] tabular-nums">
                 {existingCount} kayıt
               </strong>{' '}
               tamamen silinecek ve aşağıya yapıştırdığınız yeni tablo
@@ -145,7 +145,7 @@ export function TableUpdateModal({
           <div>
             <label
               htmlFor="table-update-paste-textarea"
-              className="mb-1 block text-xs font-medium text-zinc-300"
+              className="mb-1 block text-xs font-medium text-[var(--text-secondary)]"
             >
               Excel veya metinden kopyaladığınız tabloyu yapıştırın (Plaka ve
               %)
@@ -163,52 +163,52 @@ export function TableUpdateModal({
               placeholder={
                 'PLAKA\t%\tNOT\n35BKY107\t0,22\n35BLD792\t0,24\t10 LT borcum var.'
               }
-              className="w-full rounded-[2px] border border-[#343B46] bg-[#16191E] p-2.5 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-well)] p-2.5 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-dim)] focus:border-[var(--text-muted)] focus:outline-none disabled:opacity-60"
             />
           </div>
 
           {errorMessage && (
             <div
               role="alert"
-              className="rounded-[2px] border border-rose-500/40 bg-rose-950/40 px-2.5 py-1.5 text-xs text-rose-200"
+              className="rounded-[2px] border border-[var(--border-error)] bg-[var(--bg-error)] px-2.5 py-1.5 text-xs text-[var(--text-error)]"
             >
               {errorMessage}
             </div>
           )}
 
           {parseResult && (
-            <div className="rounded-[2px] border border-[#2E3440] bg-[#16191E] p-2.5 space-y-2">
+            <div className="rounded-[2px] border border-[var(--border-main)] bg-[var(--bg-well)] p-2.5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
-                <span className="font-medium text-emerald-300">
+                <span className="font-medium text-[var(--text-success)]">
                   {validVehicles.length} araç algılandı
                 </span>
                 {skippedRows.length > 0 && (
-                  <span className="text-amber-300">
+                  <span className="text-[var(--text-warn-icon)]">
                     {skippedRows.length} satır atlandı
                   </span>
                 )}
               </div>
 
               {validVehicles.length > 0 && (
-                <div className="max-h-40 overflow-y-auto rounded-[2px] border border-[#2E3440] bg-[#1B1F26]">
+                <div className="max-h-40 overflow-y-auto rounded-[2px] border border-[var(--border-main)] bg-[var(--bg-surface)]">
                   <table className="w-full border-collapse text-left text-xs">
-                    <thead className="sticky top-0 bg-[#242932] text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                    <thead className="sticky top-0 bg-[var(--bg-subtle)] text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                       <tr>
                         <th className="px-2 py-1.5">Plaka</th>
                         <th className="px-2 py-1.5 text-right">%</th>
                         <th className="px-2 py-1.5">Not</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#2E3440]">
+                    <tbody className="divide-y divide-[var(--border-divide)]">
                       {validVehicles.map((v) => (
                         <tr key={v.id}>
-                          <td className="px-2 py-1 font-mono font-semibold text-zinc-100">
+                          <td className="px-2 py-1 font-mono font-semibold text-[var(--text-primary)]">
                             {v.plate}
                           </td>
-                          <td className="px-2 py-1 text-right font-mono tabular-nums text-zinc-300">
+                          <td className="px-2 py-1 text-right font-mono tabular-nums text-[var(--text-secondary)]">
                             {formatDecimalTr(v.rate, 2)}
                           </td>
-                          <td className="px-2 py-1 text-zinc-400 truncate max-w-[220px]">
+                          <td className="px-2 py-1 text-[var(--text-muted)] truncate max-w-[220px]">
                             {v.note || '—'}
                           </td>
                         </tr>
@@ -219,7 +219,7 @@ export function TableUpdateModal({
               )}
 
               {skippedRows.length > 0 && (
-                <p className="text-[11px] text-amber-300/90">
+                <p className="text-[11px] text-[var(--text-warn)]">
                   Atlanan örnek satır: Satır {skippedRows[0].rowNumber} (
                   {skippedRows[0].reason})
                 </p>
@@ -229,12 +229,12 @@ export function TableUpdateModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#2E3440] bg-[#242932] px-3 py-2.5">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border-main)] bg-[var(--bg-subtle)] px-3 py-2.5">
           <button
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="inline-flex min-h-[34px] items-center rounded-[2px] border border-[#343B46] bg-[#252A32] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-[#2F3540] disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[34px] items-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-btn)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-btn-hover)] disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
           >
             İptal
           </button>
@@ -242,7 +242,7 @@ export function TableUpdateModal({
             type="button"
             onClick={() => void handleConfirm()}
             disabled={validVehicles.length === 0 || busy}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] border border-zinc-200 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:border-[#343B46] disabled:bg-[#252A32] disabled:text-zinc-500 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] bg-[var(--bg-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-primary)] transition-colors hover:bg-[var(--bg-primary-hover)] disabled:cursor-not-allowed disabled:border disabled:border-[var(--border-strong)] disabled:bg-[var(--bg-btn)] disabled:text-[var(--text-dim)] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isSubmitting ? (
               <>

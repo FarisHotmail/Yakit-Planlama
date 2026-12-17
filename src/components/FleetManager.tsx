@@ -219,10 +219,10 @@ export function FleetManager({
     <section aria-label="Filo yönetimi" className="mx-auto max-w-5xl space-y-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight text-zinc-100">
+          <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
             Filo Yönetimi
           </h1>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-[var(--text-muted)]">
             Plaka ve % oranları Firebase veritabanında saklanır; Excel veya kopyala-yapıştır ile içe aktarabilirsiniz.
           </p>
         </div>
@@ -231,7 +231,7 @@ export function FleetManager({
           <button
             type="button"
             onClick={() => setShowImportPanel((prev) => !prev)}
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-white cursor-pointer"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-[var(--bg-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-primary)] hover:bg-[var(--bg-primary-hover)] cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>İçe Aktar</span>
@@ -240,7 +240,7 @@ export function FleetManager({
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#343B46] bg-[#252A32] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-[#2F3540] cursor-pointer"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-btn)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-btn-hover)] cursor-pointer"
           >
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Excel İndir</span>
@@ -256,14 +256,14 @@ export function FleetManager({
                   setConfirmRestore(false);
                   showStatus('Varsayılan 31 araçlık liste geri yüklendi.');
                 }}
-                className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-[2px] bg-zinc-200 px-2.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-white cursor-pointer"
+                className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-[2px] bg-[var(--bg-primary)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-on-primary)] hover:bg-[var(--bg-primary-hover)] cursor-pointer"
               >
                 Onayla
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmRestore(false)}
-                className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-[2px] border border-[#343B46] bg-[#252A32] px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:bg-[#2F3540] cursor-pointer"
+                className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-btn)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-btn-hover)] cursor-pointer"
               >
                 İptal
               </button>
@@ -272,7 +272,7 @@ export function FleetManager({
             <button
               type="button"
               onClick={() => setConfirmRestore(true)}
-              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#343B46] bg-[#252A32] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-[#2F3540] cursor-pointer"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-btn)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-btn-hover)] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Varsayılana Dön</span>
@@ -293,16 +293,16 @@ export function FleetManager({
       {/* Add Vehicle Form */}
       <form
         onSubmit={(e) => void handleAddSubmit(e)}
-        className="rounded-[2px] border border-[#2E3440] bg-[#20242B] p-3"
+        className="rounded-[2px] border border-[var(--border-main)] bg-[var(--bg-surface)] p-3"
       >
-        <h2 className="text-sm font-semibold text-zinc-100">
+        <h2 className="text-sm font-semibold text-[var(--text-primary)]">
           Yeni Araç Ekle
         </h2>
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-12">
           <div className="sm:col-span-3">
             <label
               htmlFor="new-plate"
-              className="block text-xs font-medium text-zinc-400"
+              className="block text-xs font-medium text-[var(--text-muted)]"
             >
               Plaka
             </label>
@@ -312,14 +312,14 @@ export function FleetManager({
               value={plateInput}
               onChange={(e) => setPlateInput(e.target.value)}
               placeholder="35ABC123"
-              className="mt-1 h-9 w-full rounded-[2px] border border-[#2E3440] bg-[#16191E] px-2.5 font-mono-tabular text-sm uppercase text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
+              className="mt-1 h-9 w-full rounded-[2px] border border-[var(--border-main)] bg-[var(--bg-well)] px-2.5 font-mono-tabular text-sm uppercase text-[var(--text-primary)] placeholder:text-[var(--text-dim)] focus:border-[var(--text-muted)] focus:outline-none"
             />
           </div>
 
           <div className="sm:col-span-2">
             <label
               htmlFor="new-rate"
-              className="block text-xs font-medium text-zinc-400"
+              className="block text-xs font-medium text-[var(--text-muted)]"
             >
               Oran (%)
             </label>
@@ -330,14 +330,14 @@ export function FleetManager({
               value={rateInput}
               onChange={(e) => setRateInput(e.target.value)}
               placeholder="0,22"
-              className="mt-1 h-9 w-full rounded-[2px] border border-[#2E3440] bg-[#16191E] px-2.5 font-mono-tabular text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
+              className="mt-1 h-9 w-full rounded-[2px] border border-[var(--border-main)] bg-[var(--bg-well)] px-2.5 font-mono-tabular text-sm text-[var(--text-primary)] placeholder:text-[var(--text-dim)] focus:border-[var(--text-muted)] focus:outline-none"
             />
           </div>
 
           <div className="sm:col-span-5">
             <label
               htmlFor="new-note"
-              className="block text-xs font-medium text-zinc-400"
+              className="block text-xs font-medium text-[var(--text-muted)]"
             >
               Not (İsteğe Bağlı)
             </label>
@@ -348,7 +348,7 @@ export function FleetManager({
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}
               placeholder="Ör. 10 LT borcum var."
-              className="mt-1 h-9 w-full rounded-[2px] border border-[#2E3440] bg-[#16191E] px-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
+              className="mt-1 h-9 w-full rounded-[2px] border border-[var(--border-main)] bg-[var(--bg-well)] px-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-dim)] focus:border-[var(--text-muted)] focus:outline-none"
             />
           </div>
 
@@ -356,7 +356,7 @@ export function FleetManager({
             <button
               type="submit"
               disabled={isSyncing}
-              className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[2px] bg-zinc-200 px-3 text-xs font-semibold text-zinc-950 transition-colors hover:bg-white disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[2px] bg-[var(--bg-primary)] px-3 text-xs font-semibold text-[var(--text-on-primary)] transition-colors hover:bg-[var(--bg-primary-hover)] disabled:opacity-50 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Ekle</span>
@@ -365,27 +365,30 @@ export function FleetManager({
         </div>
 
         {formError && (
-          <p role="alert" className="mt-2 text-xs font-medium text-red-400">
+          <p role="alert" className="mt-2 text-xs font-medium text-[var(--text-error)]">
             {formError}
           </p>
         )}
         {statusMessage && (
-          <p role="status" className="mt-2 text-xs font-medium text-emerald-400">
+          <p role="status" className="mt-2 text-xs font-medium text-[var(--text-success)]">
             {statusMessage}
           </p>
         )}
       </form>
 
       {/* Fleet List */}
-      <div className="overflow-hidden rounded-[2px] border border-[#2E3440] bg-[#20242B]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E3440] bg-[#1B1E24] px-3 py-2 text-xs text-zinc-400">
+      <div className="overflow-hidden rounded-[2px] border border-[var(--border-main)] bg-[var(--bg-surface)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-main)] bg-[var(--bg-subtle)] px-3 py-2 text-xs text-[var(--text-muted)]">
           <span className="font-medium">Kayıtlı Araçlar ({fleet.length})</span>
-          <span className="text-[11px] text-zinc-500">
+          <span className="text-[11px] text-[var(--text-dim)]">
             Sıralamak için tutamacı sürükleyip bırakın
           </span>
         </div>
 
-        <ul className="divide-y divide-[#282D37]" aria-label="Kayıtlı araçlar listesi">
+        <ul
+          className="divide-y divide-[var(--border-divide)]"
+          aria-label="Kayıtlı araçlar listesi"
+        >
           {fleet.map((vehicle, index) => {
             const isEditing = editingId === vehicle.id;
             const isDragging = draggedId === vehicle.id;
@@ -396,8 +399,8 @@ export function FleetManager({
               dragOverId === vehicle.id && draggedId !== vehicle.id;
             const dropIndicatorClass = isDropTarget
               ? draggedIndex > index
-                ? 'border-t-2 border-t-zinc-200 bg-[#262C35]'
-                : 'border-b-2 border-b-zinc-200 bg-[#262C35]'
+                ? 'border-t-2 border-t-[var(--accent-underline)] bg-[var(--bg-active)]'
+                : 'border-b-2 border-b-[var(--accent-underline)] bg-[var(--bg-active)]'
               : '';
 
             return (
@@ -449,7 +452,7 @@ export function FleetManager({
                   isDragging
                     ? hasNote
                       ? 'opacity-60'
-                      : 'bg-[#262C35] opacity-50'
+                      : 'bg-[var(--bg-active)] opacity-50'
                     : ''
                 } ${dropIndicatorClass}`}
               >
@@ -457,7 +460,9 @@ export function FleetManager({
                   <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
                     <span
                       className={`font-mono-tabular text-sm font-bold sm:w-28 ${
-                        hasNote ? 'text-zinc-950' : 'text-zinc-100'
+                        hasNote
+                          ? 'text-zinc-950'
+                          : 'text-[var(--text-primary)]'
                       }`}
                     >
                       {vehicle.plate}
@@ -468,7 +473,7 @@ export function FleetManager({
                       value={editRate}
                       onChange={(e) => setEditRate(e.target.value)}
                       aria-label={`${vehicle.plate} oranı`}
-                      className="h-8 w-full rounded-[2px] border border-[#343B46] bg-[#16191E] px-2 font-mono-tabular text-sm text-zinc-100 sm:w-24 focus:border-zinc-400 focus:outline-none"
+                      className="h-8 w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-well)] px-2 font-mono-tabular text-sm text-[var(--text-primary)] sm:w-24 focus:border-[var(--text-muted)] focus:outline-none"
                     />
                     <input
                       type="text"
@@ -477,7 +482,7 @@ export function FleetManager({
                       onChange={(e) => setEditNote(e.target.value)}
                       placeholder="Araç notu..."
                       aria-label={`${vehicle.plate} notu`}
-                      className="h-8 flex-1 rounded-[2px] border border-[#343B46] bg-[#16191E] px-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
+                      className="h-8 flex-1 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-well)] px-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-dim)] focus:border-[var(--text-muted)] focus:outline-none"
                     />
                     <div className="flex items-center gap-1.5">
                       <button
@@ -485,7 +490,7 @@ export function FleetManager({
                         disabled={isSyncing}
                         onClick={() => void saveEdit(vehicle.id)}
                         aria-label={`${vehicle.plate} değişiklikleri kaydet`}
-                        className="inline-flex h-8 items-center gap-1 rounded-[2px] bg-zinc-200 px-2.5 text-xs font-semibold text-zinc-950 hover:bg-white cursor-pointer"
+                        className="inline-flex h-8 items-center gap-1 rounded-[2px] bg-[var(--bg-primary)] px-2.5 text-xs font-semibold text-[var(--text-on-primary)] hover:bg-[var(--bg-primary-hover)] cursor-pointer"
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Kaydet</span>
@@ -494,7 +499,7 @@ export function FleetManager({
                         type="button"
                         onClick={() => setEditingId(null)}
                         aria-label={`${vehicle.plate} düzenlemeyi iptal et`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#343B46] bg-[#252A32] text-zinc-300 hover:bg-[#2F3540] cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-btn)] text-[var(--text-secondary)] hover:bg-[var(--bg-btn-hover)] cursor-pointer"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -535,7 +540,7 @@ export function FleetManager({
                         className={`inline-flex h-8 w-7 shrink-0 touch-none items-center justify-center rounded-[2px] cursor-grab active:cursor-grabbing disabled:opacity-40 ${
                           hasNote
                             ? 'text-zinc-900 hover:bg-black/15 hover:text-zinc-950'
-                            : 'text-zinc-500 hover:bg-[#2B313B] hover:text-zinc-200'
+                            : 'text-[var(--text-dim)] hover:bg-[var(--bg-btn-hover)] hover:text-[var(--text-primary)]'
                         }`}
                       >
                         <GripVertical className="h-4 w-4" aria-hidden="true" />
@@ -543,7 +548,9 @@ export function FleetManager({
 
                       <span
                         className={`w-6 shrink-0 text-right font-mono-tabular text-[11px] ${
-                          hasNote ? 'font-medium text-zinc-900' : 'text-zinc-500'
+                          hasNote
+                            ? 'font-medium text-zinc-900'
+                            : 'text-[var(--text-dim)]'
                         }`}
                       >
                         {index + 1}.
@@ -553,14 +560,18 @@ export function FleetManager({
                         <div className="flex items-center gap-2">
                           <span
                             className={`font-mono-tabular text-sm font-semibold ${
-                              hasNote ? 'text-zinc-950' : 'text-zinc-100'
+                              hasNote
+                                ? 'text-zinc-950'
+                                : 'text-[var(--text-primary)]'
                             }`}
                           >
                             {vehicle.plate}
                           </span>
                           <span
                             className={
-                              hasNote ? 'text-zinc-900/60' : 'text-zinc-600'
+                              hasNote
+                                ? 'text-zinc-900/60'
+                                : 'text-[var(--text-dim)]'
                             }
                             aria-hidden="true"
                           >
@@ -570,7 +581,7 @@ export function FleetManager({
                             className={`font-mono-tabular text-xs ${
                               hasNote
                                 ? 'font-medium text-zinc-900'
-                                : 'text-zinc-300'
+                                : 'text-[var(--text-secondary)]'
                             }`}
                           >
                             Oran: {formatDecimalTr(vehicle.rate, 2)}
@@ -581,7 +592,7 @@ export function FleetManager({
                             className={`mt-0.5 text-xs ${
                               hasNote
                                 ? 'font-medium text-zinc-900'
-                                : 'text-zinc-400'
+                                : 'text-[var(--text-muted)]'
                             }`}
                           >
                             Not: {vehicle.note}
@@ -597,8 +608,8 @@ export function FleetManager({
                         aria-label={`${vehicle.plate} düzenle`}
                         className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] border px-2.5 text-xs font-medium cursor-pointer ${
                           hasNote
-                            ? 'border-zinc-950/30 bg-[#1B1E24] text-zinc-100 hover:bg-zinc-950'
-                            : 'border-[#343B46] bg-[#252A32] text-zinc-200 hover:bg-[#2F3540]'
+                            ? 'border-zinc-950/30 bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-btn-hover)]'
+                            : 'border-[var(--border-strong)] bg-[var(--bg-btn)] text-[var(--text-primary)] hover:bg-[var(--bg-btn-hover)]'
                         }`}
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
@@ -611,8 +622,8 @@ export function FleetManager({
                         aria-label={`${vehicle.plate} aracını sil`}
                         className={`inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-[2px] border cursor-pointer ${
                           hasNote
-                            ? 'border-zinc-950/30 bg-[#1B1E24] text-zinc-200 hover:border-red-900 hover:bg-red-950 hover:text-red-300'
-                            : 'border-[#343B46] bg-[#252A32] text-zinc-400 hover:border-red-900/70 hover:bg-red-950/50 hover:text-red-400'
+                            ? 'border-zinc-950/30 bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:border-[var(--border-danger-hover)] hover:bg-[var(--bg-danger-hover)] hover:text-[var(--text-error)]'
+                            : 'border-[var(--border-strong)] bg-[var(--bg-btn)] text-[var(--text-muted)] hover:border-[var(--border-danger-hover)] hover:bg-[var(--bg-danger-hover)] hover:text-[var(--text-error)]'
                         }`}
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />

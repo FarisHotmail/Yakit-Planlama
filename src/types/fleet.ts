@@ -30,3 +30,5 @@ export interface ShipmentSummary {
 
 export type ActiveTab = 'calculator' | 'outputs' | 'fleet';
 export type FilterMode = 'all' | 'active' | 'noted';
+export type ThemeMode = 'light' | 'dark' | 'gray';
+

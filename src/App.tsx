@@ -9,9 +9,20 @@ import {
   syncVehiclesBatchToFirestore,
   updateVehicleInFirestore,
 } from './services/fleetFirestore';
-import type { ActiveTab, FilterMode, KmEntries, Vehicle } from './types/fleet';
+import type {
+  ActiveTab,
+  FilterMode,
+  KmEntries,
+  ThemeMode,
+  Vehicle,
+} from './types/fleet';
 import { getChangedVehicleOrders } from './utils/fleetOrder';
 import { summarizeShipments } from './utils/fuelCalculator';
+import {
+  applyThemeToDocument,
+  loadStoredTheme,
+  saveStoredTheme,
+} from './utils/theme';
 import { TopHeader } from './components/TopHeader';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { FuelTable } from './components/FuelTable';
@@ -58,6 +69,7 @@ export default function App() {
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
   const [isSyncing, setIsSyncing] = useState(true);
   const [showTableUpdateModal, setShowTableUpdateModal] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>(loadStoredTheme);
 
   const cachedFleetRef = useRef<Vehicle[]>(fleet);
   cachedFleetRef.current = fleet;
@@ -71,6 +83,11 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [fleet]);
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+    saveStoredTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -225,21 +242,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#181B20] text-zinc-100">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <TopHeader
         activeTab={activeTab === 'outputs' ? 'calculator' : activeTab}
         onSelectTab={handleSelectTab}
         shipmentCount={summary.shipmentCount}
+        theme={theme}
+        onChangeTheme={setTheme}
         onOpenTableUpdate={() => setShowTableUpdateModal(true)}
         onResetKm={handleResetKm}
       />
 
       <main className="mx-auto max-w-[1400px] px-2.5 pt-2.5 pb-14 sm:px-4 lg:pt-3 lg:pb-6">
         {/* Compact workspace bar */}
-        <div className="mb-2.5 flex flex-wrap items-center gap-1.5 border-b border-[#2E3440] pb-2 text-xs text-zinc-400 tabular-nums">
+        <div className="mb-2.5 flex flex-wrap items-center gap-1.5 border-b border-[var(--border-main)] pb-2 text-xs text-[var(--text-muted)] tabular-nums">
           <span>{fleet.length} araç</span>
           <span aria-hidden="true">·</span>
-          <span className="font-medium text-zinc-200">
+          <span className="font-medium text-[var(--text-secondary)]">
             {summary.shipmentCount} adet sevkiyat var
           </span>
           {summary.shipmentCount > 0 && (

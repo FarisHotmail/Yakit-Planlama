@@ -1,9 +1,114 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
+  :root,
+  [data-theme="dark"] {
     color-scheme: dark;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bg-canvas: #181B20;
+    --bg-surface: #20242B;
+    --bg-header: rgba(32, 36, 43, 0.95);
+    --bg-subtle: #1B1E24;
+    --bg-well: #16191E;
+    --bg-btn: #252A32;
+    --bg-btn-hover: #2F3540;
+    --bg-hover: #242932;
+    --bg-active: #262C35;
+    --bg-tab-active: #2A303B;
+    --border-main: #2E3440;
+    --border-strong: #343B46;
+    --border-divide: #282D37;
+    --text-primary: #F4F4F5;
+    --text-secondary: #D4D4D8;
+    --text-muted: #A1A1AA;
+    --text-dim: #71717A;
+    --bg-primary: #E4E4E7;
+    --bg-primary-hover: #FFFFFF;
+    --text-on-primary: #09090B;
+    --accent-underline: #F4F4F5;
+    --bg-warn: rgba(69, 26, 3, 0.35);
+    --border-warn: rgba(245, 158, 11, 0.3);
+    --text-warn: #FDE68A;
+    --text-warn-strong: #FEF3C7;
+    --text-warn-icon: #FBBF24;
+    --bg-error: rgba(76, 5, 25, 0.4);
+    --border-error: rgba(244, 63, 94, 0.4);
+    --text-error: #F87171;
+    --text-success: #34D399;
+    --bg-danger-hover: rgba(69, 10, 10, 0.5);
+    --border-danger-hover: rgba(127, 29, 29, 0.7);
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg-canvas: #F3F4F6;
+    --bg-surface: #FFFFFF;
+    --bg-header: rgba(255, 255, 255, 0.96);
+    --bg-subtle: #EDF0F4;
+    --bg-well: #F8FAFC;
+    --bg-btn: #F1F3F6;
+    --bg-btn-hover: #E2E6ED;
+    --bg-hover: #F5F7FA;
+    --bg-active: #E8ECF2;
+    --bg-tab-active: #FFFFFF;
+    --border-main: #D6DBE3;
+    --border-strong: #BCC3CE;
+    --border-divide: #E5E8EE;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #525B69;
+    --text-dim: #7C8594;
+    --bg-primary: #181B20;
+    --bg-primary-hover: #2C313A;
+    --text-on-primary: #FFFFFF;
+    --accent-underline: #111827;
+    --bg-warn: #FEF3C7;
+    --border-warn: #F59E0B;
+    --text-warn: #92400E;
+    --text-warn-strong: #78350F;
+    --text-warn-icon: #D97706;
+    --bg-error: #FEE2E2;
+    --border-error: #F87171;
+    --text-error: #B91C1C;
+    --text-success: #047857;
+    --bg-danger-hover: #FEE2E2;
+    --border-danger-hover: #F87171;
+  }
+
+  [data-theme="gray"] {
+    color-scheme: dark;
+    --bg-canvas: #42474F;
+    --bg-surface: #4F555E;
+    --bg-header: rgba(79, 85, 94, 0.95);
+    --bg-subtle: #474D56;
+    --bg-well: #3B4048;
+    --bg-btn: #59606B;
+    --bg-btn-hover: #666E7A;
+    --bg-hover: #565C66;
+    --bg-active: #5D6470;
+    --bg-tab-active: #676E7A;
+    --border-main: #636A76;
+    --border-strong: #747C89;
+    --border-divide: #5A616C;
+    --text-primary: #F8F9FA;
+    --text-secondary: #E4E7EC;
+    --text-muted: #C6CCD5;
+    --text-dim: #9FA7B3;
+    --bg-primary: #F3F4F6;
+    --bg-primary-hover: #FFFFFF;
+    --text-on-primary: #111827;
+    --accent-underline: #F8F9FA;
+    --bg-warn: rgba(120, 53, 15, 0.42);
+    --border-warn: rgba(251, 191, 36, 0.45);
+    --text-warn: #FEF3C7;
+    --text-warn-strong: #FFFFFF;
+    --text-warn-icon: #FCD34D;
+    --bg-error: rgba(127, 29, 29, 0.45);
+    --border-error: rgba(248, 113, 113, 0.5);
+    --text-error: #FECACA;
+    --text-success: #6EE7B7;
+    --bg-danger-hover: rgba(127, 29, 29, 0.5);
+    --border-danger-hover: rgba(248, 113, 113, 0.65);
   }
 
   .font-mono-tabular {
